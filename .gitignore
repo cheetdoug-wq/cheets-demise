@@ -1,0 +1,12 @@
+build/
+app/build/
+app/.cxx/
+.gradle/
+local.properties
+dist/
+desktop_out/
+build-desktop/
+meshy_work/
+tools/voices/
+*.iml
+.idea/

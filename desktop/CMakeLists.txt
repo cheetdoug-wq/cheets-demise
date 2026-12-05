@@ -1,0 +1,13 @@
+# Desktop test harness for Cheet's Demise: headless EGL (Mesa), scripted play-through, screenshots, clip export.
+cmake_minimum_required(VERSION 3.20)
+project(CheetsDemiseDesktop CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+include(${CMAKE_CURRENT_LIST_DIR}/../app/src/main/cpp/game_sources.cmake)
+add_executable(cd_desktop ${CD_GAME_SOURCES} ${CMAKE_CURRENT_LIST_DIR}/desktop_main.cpp)
+target_include_directories(cd_desktop PRIVATE ${CD_GAME_DIR} ${CD_ROOT}/third_party/stb ${CD_ROOT}/third_party/JoltPhysics)
+target_link_libraries(cd_desktop PRIVATE Jolt EGL GLESv2 pthread)
+target_compile_definitions(cd_desktop PRIVATE CD_DESKTOP=1)

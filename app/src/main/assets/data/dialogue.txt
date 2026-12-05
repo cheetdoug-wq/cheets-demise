@@ -1,0 +1,58 @@
+# Cheet's Demise dialogue table.
+# id | speaker | intent | conditions (comma list, ! = not, - = none) | actions (comma list, - = none) | spoken line
+# First matching row (top to bottom) for speaker+intent wins. Voice clips: assets/voice/<id>.wav
+# Conditions: talked holding_camera shutter_opened captured pestered has_clip clip_good clip_shoes clip_ceiling clip_far clip_missed
+# Actions: look_player look_courtyard look_bay3 look_booth look_shop glance_window point_bay3 point_shop point_mat resume_work step_back
+m_greet_first|mechanic|greet|!talked|look_player|You're here about the camera. Good. I've got a job for it.
+m_greet|mechanic|greet|-|look_player|Still here. Radio's still dead.
+m_job_done|mechanic|job|captured|look_player|You already got it. Now it's a sandbox out there. Break something cheap.
+m_job_nocam|mechanic|job|!holding_camera|point_mat|Something keeps moving behind the shutter in Bay Three. Get it on tape. Camera's on the mat.
+m_job|mechanic|job|-|look_courtyard|Something keeps moving behind the shutter in Bay Three. Get it on tape before it stops.
+m_where_nocam|mechanic|where_bay3|!holding_camera,!shutter_opened|look_courtyard,point_bay3|Bay Three. Across the courtyard, big shutter. Take the camera first.
+m_where|mechanic|where_bay3|!shutter_opened|look_courtyard,point_bay3|Bay Three. Out the door, across the courtyard. Big shutter. Can't miss it.
+m_where_opened|mechanic|where_bay3|-|look_courtyard,point_bay3|Same place. Bay Three. It's already been up once tonight.
+m_guard|mechanic|where_guard|-|glance_window|Dale? His booth door's swinging, so he's on his rounds. Somewhere out there.
+m_radio|mechanic|radio|-|resume_work|Capacitor's cooked. No power, no parts. So I stare at it.
+m_who|mechanic|who|-|look_player|Mags. I fix cameras. Tonight I fix radios, apparently.
+m_robot|mechanic|robot|-|look_courtyard|Maintenance unit. It should be shut down. Should be.
+m_schedule|mechanic|schedule|-|look_booth|Ask Dale. He keeps the schedule. I just hear it.
+m_camera|mechanic|camera|-|look_player|Trigger records. The lower face button swaps the lens. The upper one switches photo and video.
+m_footage_none|mechanic|show_footage|!has_clip|look_player|There's nothing on here yet. Record first, then show me.
+m_footage_good|mechanic|show_footage|clip_good|look_player|Huh. That's it. That's the thing. Decent framing, too. I owe you one.
+m_footage_shoes|mechanic|show_footage|clip_shoes|look_player|Lovely shot of your shoes. Very personal. Try pointing it at the shutter.
+m_footage_ceiling|mechanic|show_footage|clip_ceiling|look_player|Riveting ceiling. The shutter's on the ground floor.
+m_footage_far|mechanic|show_footage|clip_far|look_player|Something's moving in there, I think. Get closer. Or use the narrow lens.
+m_footage_missed|mechanic|show_footage|-|look_player|Nice courtyard. The shutter was the interesting part. Catch it when it lifts.
+m_thanks|mechanic|thanks|-|resume_work|Mm-hm.
+m_bye|mechanic|bye|-|resume_work|Don't get wet.
+m_weather|mechanic|weather|-|glance_window|Raining since the power went. Probably related. Probably not.
+m_unknown|mechanic|unknown|-|look_player|Didn't catch that. Ask me about the job. Or Bay Three.
+m_interrupted|mechanic|ev_interrupted|-|look_player|Fine. Go ahead.
+m_net|mechanic|ev_network|-|look_player|You cut out. Say that again?
+m_dropped|mechanic|ev_dropped|-|step_back|Careful. That thing doesn't bounce.
+m_hint|mechanic|ev_hint|!holding_camera|point_mat|The camera's on the mat. It won't pick itself up.
+m_shutter_heard|mechanic|ev_shutter|-|look_courtyard|There. Hear that? Bay Three.
+g_greet_first|guard|greet|!talked|look_player|Evening! Well, night. You with Mags? Watch the puddles.
+g_greet_annoyed|guard|greet|pestered|look_player|I've got a route to walk, friend. Make it quick.
+g_greet|guard|greet|-|look_player|Back again? I'm on my rounds.
+g_schedule|guard|schedule|!shutter_opened|look_bay3|Bay Three cycles every few minutes since the outage. You'll hear the motor clunk first.
+g_schedule_opened|guard|schedule|-|look_bay3|It'll go again. Always does. Clunk first, then up she goes.
+g_where|guard|where_bay3|-|point_bay3|Right there. The big shutter. Best view's from my window.
+g_radio|guard|radio|-|look_shop|The radio? No idea. Mags says capacitor. I say kick it.
+g_mechanic|guard|where_mechanic|-|point_shop|Mags is in the shop. Hasn't left that bench all night.
+g_robot|guard|robot|-|look_bay3|Old maintenance robot in there. Decommissioned, supposedly. Nobody told it.
+g_who|guard|who|-|look_player|Dale. Night security. Mostly I watch rain.
+g_job|guard|job|-|look_player|My job's watching this courtyard. Yours sounds like Mags's problem.
+g_footage_good|guard|show_footage|clip_good|look_player|Ha! You caught it. Show Mags. She'll pretend she isn't impressed.
+g_footage_bad|guard|show_footage|has_clip|look_player|Can't make much of that, pal. Wait for the shutter.
+g_footage_none|guard|show_footage|-|look_player|Nothing on it yet. Patience. It goes every few minutes.
+g_camera|guard|camera|-|look_player|Nice camera. Red ones are faster. Everybody knows that.
+g_weather|guard|weather|-|look_player|Hear that on the roof? Like popcorn. All night long.
+g_door|guard|door|-|look_booth|Latch is broken. Door swings all night. Drives me nuts.
+g_thanks|guard|thanks|-|look_player|Anytime.
+g_bye|guard|bye|-|resume_work|Stay dry.
+g_unknown|guard|unknown|-|look_player|Sorry, what? Rain's loud on this roof.
+g_interrupted|guard|ev_interrupted|-|look_player|Oh. Sure. Go on.
+g_net|guard|ev_network|-|look_player|Lost you for a second there.
+g_dropped|guard|ev_dropped|-|step_back|Whoa. Watch it.
+g_shutter|guard|ev_shutter|-|look_bay3,point_bay3|Hold on. There it goes!

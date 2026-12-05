@@ -1,0 +1,59 @@
+# Builds Cheets-Demise.apk (arm64-v8a, signed for sideloading) on every push, and on demand.
+# Everything is pinned so the result doesn't drift: runner image, actions, JDK, Gradle, AGP, SDK, NDK, CMake.
+# The APK appears under the run's "Artifacts" as cheets-demise-apk.
+name: Build Quest APK
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-java@v4.7.1
+        with:
+          distribution: temurin
+          java-version: '17.0.15+6'
+      - uses: android-actions/setup-android@v3.2.2
+        with:
+          packages: 'platforms;android-34 build-tools;34.0.0 ndk;27.2.12479018 cmake;3.22.1'
+      - name: Build (Gradle 8.14.3 wrapper, AGP 8.7.3)
+        env:
+          # Optional: your own signing key as repository secrets (see README). Without them the bundled
+          # sideload key in keystore/ is used.
+          CD_KEYSTORE_B64: ${{ secrets.CD_KEYSTORE_B64 }}
+          CD_KEYSTORE_PASSWORD: ${{ secrets.CD_KEYSTORE_PASSWORD }}
+          CD_KEY_ALIAS: ${{ secrets.CD_KEY_ALIAS }}
+          CD_KEY_PASSWORD: ${{ secrets.CD_KEY_PASSWORD }}
+        run: |
+          if [ -n "$CD_KEYSTORE_B64" ]; then echo "$CD_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"; export CD_KEYSTORE="$RUNNER_TEMP/release.jks"; fi
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:cheetsDemiseApk
+          ls -la dist/
+      - uses: actions/upload-artifact@v4.6.2
+        with:
+          name: cheets-demise-apk
+          path: dist/Cheets-Demise.apk
+          if-no-files-found: error
+
+  desktop-tests:
+    # Headless play-through of the first mission with the real game code (Mesa software GL + ffmpeg).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - name: Install test tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libegl-dev libgles-dev libegl-mesa0 mesa-utils ffmpeg cmake g++
+      - name: Build harness
+        run: cmake -S desktop -B build-desktop -DCMAKE_BUILD_TYPE=Release -DUSE_AVX2=OFF -DUSE_AVX=OFF && cmake --build build-desktop -j4
+      - name: Play through the first mission
+        run: ./build-desktop/cd_desktop app/src/main/assets desktop_out; cat desktop_out/report.txt
+      - name: Verify clips open outside the game, have sound, carry the lens tag
+        run: python3 tools/verify_clip.py "desktop_out/shared/Movies/Cheets Demise"
+      - uses: actions/upload-artifact@v4.6.2
+        if: always()
+        with:
+          name: desktop-test-output
+          path: desktop_out/
